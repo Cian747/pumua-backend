@@ -4,3 +4,4 @@ notes.txt
 env/
 .vscode/
 .DS_Store
+.venv/

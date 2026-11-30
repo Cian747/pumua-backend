@@ -165,7 +165,32 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 
+AWS_ACCESS_KEY_ID = config("AWS_ACCESS_KEY_ID")
+AWS_SECRET_ACCESS_KEY = config("AWS_SECRET_ACCESS_KEY")
+AWS_STORAGE_BUCKET_NAME = config("AWS_STORAGE_BUCKET_NAME")
+AWS_S3_REGION_NAME = config("AWS_S3_REGION_NAME", default="eu-north-1")
 
+AWS_S3_SIGNATURE_VERSION = config(
+    "AWS_S3_SIGNATURE_VERSION",
+    default="s3v4"
+)
+
+AWS_S3_UPLOAD_PREFIX = config(
+    "AWS_S3_UPLOAD_PREFIX",
+    default="assessments/"
+)
+
+AWS_S3_UPLOAD_URL_EXPIRY = config(
+    "AWS_S3_UPLOAD_URL_EXPIRY",
+    default=600,
+    cast=int
+)
+
+AWS_S3_DOWNLOAD_URL_EXPIRY = config(
+    "AWS_S3_DOWNLOAD_URL_EXPIRY",
+    default=300,
+    cast=int
+)
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
 
