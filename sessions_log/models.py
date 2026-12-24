@@ -9,7 +9,7 @@ from practices.models import Technique
 
 class SessionLog(UUIDModel):
 
-    session_reference = models.UUIDField(default=uuid.uuid4,unique=True,editable=False)
+    session_reference = models.UUIDField(default=uuid.uuid4,unique=True,editable=False)    
     user = models.ForeignKey(settings.AUTH_USER_MODEL,on_delete=models.PROTECT,related_name="sessions")
     technique = models.ForeignKey(Technique,on_delete=models.PROTECT,related_name="completed_sessions")
     started_at = models.DateTimeField()
