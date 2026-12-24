@@ -2,7 +2,9 @@
 from django.urls import path
 
 from .views import (
-    SessionListCreateView,
+    SessionStartView,
+    SessionCompleteView,
+    SessionListView,
     SessionDetailView,
     ProgressOverviewView,
     WeeklyProgressView,
@@ -11,16 +13,17 @@ from .views import (
 )
 
 urlpatterns = [
-    path("sessions/", SessionListCreateView.as_view(), name="session-list"),
-    path("sessions/<uuid:pk>/", SessionDetailView.as_view(), name="session-detail"),
+    # Session tracking
+    path("sessions/start/",SessionStartView.as_view(),name="session-start"),
+    path("sessions/<uuid:session_reference>/complete/",SessionCompleteView.as_view(),name="session-complete"),
+    path("sessions/",SessionListView.as_view(),name="session-list"),
+    path("sessions/<uuid:pk>/",SessionDetailView.as_view(),name="session-detail"),
 
-    path("progress/overview/", ProgressOverviewView.as_view(), name="progress-overview"),
-    path("progress/weekly/", WeeklyProgressView.as_view(), name="progress-weekly"),
-    path("progress/monthly/", MonthlyProgressView.as_view(), name="progress-monthly"),
+    # Progress
+    path("progress/overview/",ProgressOverviewView.as_view(),name="progress-overview"),
+    path("progress/weekly/",WeeklyProgressView.as_view(),name="progress-weekly"),
+    path("progress/monthly/",MonthlyProgressView.as_view(),name="progress-monthly"),
 
-    path(
-        "progress/goals/<int:year>/<int:month>/",
-        MonthlyGoalView.as_view(),
-        name="monthly-goal"
-    ),
+    # Monthly goals
+    path("progress/goals/<int:year>/<int:month>/",MonthlyGoalView.as_view(),name="monthly-goal"),
 ]
